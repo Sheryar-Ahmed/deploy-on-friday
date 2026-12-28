@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata: { name: customers }
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: customers
+          image: deploy-on-friday:dev
+          command: [node, load/customers.ts]
+          env:
+            - { name: START, value: "$START" }
+            - { name: SECONDS, value: "$SECONDS" }
+            - { name: WARM_UP, value: "$WARM_UP" }
+            - { name: PER_SECOND, value: "$PER_SECOND" }
+            - { name: SEED, value: "$SEED" }
+            - { name: BAD_SHARE, value: "$BAD_SHARE" }

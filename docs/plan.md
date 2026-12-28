@@ -1,6 +1,6 @@
 # Plan and predictions
 
-Written on 2026-12-28, before the code existed.
+Written on 2026-12-28, [before the code existed](https://github.com/Sheryar-Ahmed/deploy-on-friday/commit/ee6f1ee35cce20e0c78eb4666bfa5d1335e35d11). What happened is at the end.
 
 ## The question
 
@@ -77,3 +77,45 @@ We think claim 5 is the most likely to fail. With 20% of all checkouts failing, 
 - Everyone gets the same checkouts at the same times, set by a seed.
 - A run is thrown away if 1% or more of the checkouts start over 0.1 seconds late. It is then repeated with the same seed. Every other run counts, whatever it shows.
 - This page's predictions stay as they are. What really happened is added below them.
+
+---
+
+Everything above is the plan as it was published first. Everything below was added later.
+
+## Two runs that do not count
+
+Added on 2026-12-28, before the full run. We ran everything three times with seed 1. The first two did not measure what they should:
+
+1. [First run](https://github.com/Sheryar-Ahmed/deploy-on-friday/actions/runs/52205332873): Argo Rollouts could not find Prometheus, because we used an address that only works in its own namespace. Both canaries stopped every release, even the good one. That made claims 2 and 3 look right by accident.
+2. [Second run](https://github.com/Sheryar-Ahmed/deploy-on-friday/actions/runs/52207880909): Prometheus had no numbers. Version 3 refuses a page that does not say which format it has, and ours did not say.
+
+In both, the blue-green test also started too early. A new copy is "ready" about a second before the network sends anyone to it, so the first test checkout sometimes reached nobody.
+
+Three things changed because of this:
+
+- A run is thrown away if a check stopped the release because the check itself was broken.
+- Before every release that uses Argo Rollouts, the experiment makes sure that Prometheus sees all 10 copies.
+- The blue-green test waits until the new version can be reached.
+
+In the [third run](https://github.com/Sheryar-Ahmed/deploy-on-friday/actions/runs/52209560980), every check worked. The full run uses the same code with seeds 1 to 5.
+
+## What happened
+
+Added on 2026-12-28, from [the full run](https://github.com/Sheryar-Ahmed/deploy-on-friday/actions/runs/52211252586): 200 releases with seeds 1 to 5, none thrown away. [The report](../results/full-2026-12-28/report.md) has every number.
+
+**All 6 claims held for all 5 seeds.** That includes claim 5, which we thought was the most likely to fail. With the bank failing 20% of requests, the canary that compares let the good release through 5 times out of 5.
+
+### Where the predictions were wrong
+
+| What | Predicted | Measured | Why |
+|---|---|---|---|
+| Wrong price, both rolling methods | about 17,500 | about 14,200 | We forgot that customers who buy one item pay the right price. That is 1 in 5 |
+| Always fails and slow, both canaries | about 150 | about 90 | The first check comes about 10 seconds after the new copy starts, not 15 |
+| Rolling without a health check, good release | about 50 | 17 (3 to 35) | Probably a faster start than we assumed. We did not check |
+| Wrong price, canary with limits | about 10,500 | about 9,300 | The same 1 in 5 customers |
+
+### What else we saw
+
+- **Luck decides whether 20 test checkouts find a bug that hits 5% of customers.** They missed it in 3 of 5 runs. We had expected 36%, and 3 of 5 is too few runs to say more.
+- **Comparing is slower to notice a small problem.** With 5% of checkouts failing, fixed limits stopped the release after 5 hurt customers, and comparing after 24. That is the price for not blaming the new version for the bank's bad day.
+- **"Never starts" without a health check is the worst case of all.** Kubernetes thinks a copy is ready as soon as it runs, so without a health check nothing tells it to wait.

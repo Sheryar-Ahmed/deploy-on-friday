@@ -1,0 +1,49 @@
+# All new copies start on the side. If 20 test checkouts work, everyone is moved at once.
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata: { name: shop }
+spec:
+  replicas: 10
+  selector: { matchLabels: { app: shop } }
+  strategy:
+    blueGreen:
+      activeService: shop
+      previewService: shop-preview
+      prePromotionAnalysis: { templates: [{ templateName: test-checkouts }] }
+  template:
+    metadata: { labels: { app: shop } }
+    spec:
+      terminationGracePeriodSeconds: 10
+      containers:
+        - name: shop
+          image: deploy-on-friday:dev
+          env:
+            - { name: RELEASE, value: $RELEASE }
+            - { name: VERSION, value: $VERSION }
+          ports: [{ containerPort: 8080 }]
+          readinessProbe: { httpGet: { path: /ready, port: 8080 }, periodSeconds: 1 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: shop-preview }
+spec:
+  selector: { app: shop }
+  ports: [{ port: 80, targetPort: 8080 }]
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata: { name: test-checkouts }
+spec:
+  metrics:
+    - name: test-checkouts
+      provider:
+        job:
+          spec:
+            backoffLimit: 0
+            template:
+              spec:
+                restartPolicy: Never
+                containers:
+                  - name: test
+                    image: deploy-on-friday:dev
+                    command: [node, load/smoke.ts, shop-preview, "80"]
