@@ -32,5 +32,6 @@ test("a stopped release", () => {
 test("nobody answers: neither finished nor saved", () => {
   const counted = countAll([...every(0, 10, "old"), ...every(10, 60, undefined, "failed")], 60);
   assert.equal(counted.finishedAt, null);
+  assert.equal(counted.stopped, false);
   assert.equal(counted.hurt, 50);
 });

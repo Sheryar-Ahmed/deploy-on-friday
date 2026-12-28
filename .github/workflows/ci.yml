@@ -22,16 +22,19 @@ jobs:
       - run: npm run typecheck
       - run: npm test
 
-  # One cluster for every release. A pull request uses one seed, a full run five.
+  # Two clusters for every release. A pull request uses one seed, a full run five.
   release:
-    name: ${{ matrix.release }}, seed ${{ matrix.seed }}
+    name: ${{ matrix.release }}, ${{ matrix.ways.name }}, seed ${{ matrix.seed }}
     if: github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         release: [good, never-starts, always-fails, sometimes-fails, slow, breaks-later, wrong-price, good-on-a-bad-day]
+        ways:
+          - { name: rolling, list: rolling rolling-with-check }
+          - { name: argo, list: blue-green canary-with-limits canary-that-compares }
         seed: ${{ fromJSON(startsWith(github.ref, 'refs/tags/') && '[1,2,3,4,5]' || '[1]') }}
     steps:
       - uses: actions/checkout@v4
@@ -41,7 +44,7 @@ jobs:
       - run: |
           set -o pipefail
           mkdir -p results
-          node experiment/run.ts --releases ${{ matrix.release }} --seed ${{ matrix.seed }} --output results/${{ matrix.release }}-seed-${{ matrix.seed }}.json | tee -a "$GITHUB_STEP_SUMMARY"
+          node experiment/run.ts --releases ${{ matrix.release }} --ways "${{ matrix.ways.list }}" --seed ${{ matrix.seed }} --output results/${{ matrix.release }}-${{ matrix.ways.name }}-seed-${{ matrix.seed }}.json | tee -a "$GITHUB_STEP_SUMMARY"
       - if: failure()
         run: |
           kubectl get pods,rollouts,analysisruns -o wide
@@ -50,7 +53,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ${{ matrix.release }}-seed-${{ matrix.seed }}
+          name: ${{ matrix.release }}-${{ matrix.ways.name }}-seed-${{ matrix.seed }}
           path: results/*.json
           overwrite: true
 

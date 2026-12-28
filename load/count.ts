@@ -17,7 +17,7 @@ export interface Counted {
   lateShare: number;
   /** The new version is the only one that answers from this second on. */
   finishedAt: number | null;
-  /** Nobody got an answer from the new version in the last 10 seconds. */
+  /** In the last 10 seconds, only the old version answered. */
   stopped: boolean;
   /** One entry for every second after the release started. */
   seconds: Second[];
@@ -58,7 +58,7 @@ export function countAll(done: readonly Done[], length: number): Counted {
     hurtBefore,
     lateShare: done.filter(({ late }) => late > LATE_SECONDS).length / done.length,
     finishedAt: newAnswersNow && lastOld + 1 <= length - last.length ? lastOld + 1 : null,
-    stopped: last.every((second) => second.fromNew === 0),
+    stopped: last.every((second) => second.fromNew === 0 && second.fromOld > 0),
     seconds,
   };
 }

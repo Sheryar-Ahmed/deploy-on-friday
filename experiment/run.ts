@@ -58,12 +58,19 @@ async function measure(way: Way, release: Release, seed: number): Promise<Run> {
   await kubectl(["wait", "job/customers", "--for=condition=Complete", `--timeout=${SECONDS + 60}s`]);
   const counted = JSON.parse((await kubectl(["logs", "job/customers"])).trim().split("\n").at(-1)!) as Counted;
   if (counted.hurtBefore > 0) console.log(`${counted.hurtBefore} customers were hurt before the release started`);
-  const valid = counted.lateShare < MAX_LATE_SHARE && counted.hurtBefore === 0;
-  return { way, release, seed, valid, reason: usesArgo(way) ? await whyItStopped() : "", ...counted };
+  const reason = usesArgo(way) ? await whyItStopped() : "";
+  // A check that could not be done also stops a release. That says nothing about the method.
+  const checked = !/assessed (Error|Inconclusive)/.test(reason);
+  const valid = counted.lateShare < MAX_LATE_SHARE && counted.hurtBefore === 0 && checked;
+  return { way, release, seed, valid, reason, ...counted };
 }
 
 async function whyItStopped(): Promise<string> {
-  return (await kubectl(["get", "rollout/shop", "-o", "jsonpath={.status.message}"])).trim();
+  const message = await kubectl(["get", "rollout/shop", "-o", "jsonpath={.status.message}"]);
+  const measured = await kubectl(["get", "analysisruns", "-o", "jsonpath={range .items[*].status.metricResults[*]}{.name}: {.phase} {.message} {.measurements[*].value}; {end}"]);
+  const jobs = (await kubectl(["get", "jobs", "-o", "name"])).split("\n").filter((name) => name && name !== "job.batch/customers");
+  const tests = await Promise.all(jobs.map((job) => kubectl(["logs", job]).catch(() => "no log")));
+  return [message, measured, ...tests].map((part) => part.trim()).filter(Boolean).join(" # ");
 }
 
 function choose<T extends string>(all: readonly T[], wanted: string | undefined): readonly T[] {
@@ -83,7 +90,7 @@ for (const release of choose(RELEASES, options.releases)) {
     const finished = run.finishedAt === null ? "no" : `${run.finishedAt} s`;
     console.log(
       `| ${release} | ${way} | ${run.seed} | ${run.hurt} of ${run.checkouts} | ${finished} | ${run.stopped ? "yes" : "no"} ` +
-        `| ${(100 * run.lateShare).toFixed(1)}%${run.valid ? "" : " **THROWN AWAY**"} | ${run.reason.replaceAll("|", "/").slice(0, 160)} |`,
+        `| ${(100 * run.lateShare).toFixed(1)}%${run.valid ? "" : " **THROWN AWAY**"} | ${run.reason.replaceAll("|", "/").replaceAll("\n", " ").slice(0, 700)} |`,
     );
     if (options.output) writeFileSync(options.output, `${JSON.stringify(runs)}\n`);
   }

@@ -47,7 +47,7 @@ spec:
       successCondition: result[0] < 3
       provider:
         prometheus:
-          address: http://prometheus:9090
+          address: http://prometheus.default:9090
           query: |
             (
               scalar(sum(increase(shop_checkouts_total{hash="{{args.new}}", result="hurt"}[20s])) / sum(increase(shop_checkouts_total{hash="{{args.new}}"}[20s])))
@@ -69,7 +69,7 @@ spec:
       successCondition: result[0] > 0.8 && result[0] < 1.25
       provider:
         prometheus:
-          address: http://prometheus:9090
+          address: http://prometheus.default:9090
           query: |
             (sum(rate(shop_sold_cents_total{hash="{{args.new}}"}[20s])) / sum(rate(shop_orders_total{hash="{{args.new}}"}[20s])))
             /

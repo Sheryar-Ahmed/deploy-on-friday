@@ -44,7 +44,7 @@ spec:
       successCondition: result[0] <= 0.01
       provider:
         prometheus:
-          address: http://prometheus:9090
+          address: http://prometheus.default:9090
           query: |
             sum(rate(shop_checkouts_total{hash="{{args.new}}", result="hurt"}[20s]))
             /
