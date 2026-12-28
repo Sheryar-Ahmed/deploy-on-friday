@@ -43,8 +43,25 @@ async function startOver(way: Way): Promise<void> {
   await kubectl(["rollout", "status", "deployment/bank", "--timeout=60s"]);
   await kubectl(["apply", "-f", "-"], fill("base", {}));
   await kubectl(["apply", "-f", "-"], fill(way, { RELEASE: "good", VERSION: "old" }));
-  if (usesArgo(way)) await kubectl(["wait", "rollout/shop", "--for=jsonpath={.status.phase}=Healthy", "--timeout=120s"]);
-  else await kubectl(["rollout", "status", "deployment/shop", "--timeout=120s"]);
+  if (usesArgo(way)) {
+    await kubectl(["wait", "rollout/shop", "--for=jsonpath={.status.phase}=Healthy", "--timeout=120s"]);
+    await prometheusSeesTheShop();
+  } else await kubectl(["rollout", "status", "deployment/shop", "--timeout=120s"]);
+}
+
+async function prometheusSeesTheShop(): Promise<void> {
+  // Only copies of this run count, so old numbers cannot hide a problem.
+  const pods = (await kubectl(["get", "pods", "-l", "app=shop", "-o", "jsonpath={.items[*].metadata.name}"])).split(" ");
+  const query = encodeURIComponent(`count(shop_orders_total{pod=~"${pods.join("|")}"})`);
+  const path = `/api/v1/namespaces/default/services/prometheus:9090/proxy/api/v1/query?query=${query}`;
+  let answer = "";
+  for (let tries = 0; tries < 60; tries++) {
+    answer = await kubectl(["get", "--raw", path]);
+    const { data } = JSON.parse(answer) as { data: { result: { value: [number, string] }[] } };
+    if (data.result[0]?.value[1] === "10") return;
+    await sleep(1000);
+  }
+  throw new Error(`Prometheus does not see all 10 copies of the shop: ${answer}`);
 }
 
 async function measure(way: Way, release: Release, seed: number): Promise<Run> {

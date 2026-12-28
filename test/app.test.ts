@@ -55,7 +55,9 @@ test("shop, bank and customer together", async () => {
 
   await fetch(`${BANK_URL}/bad-day?share=1`, { method: "POST" });
   assert.equal((await checkout("127.0.0.1", 18091, 3)).problem, "failed");
-  const metrics = await (await fetch("http://127.0.0.1:18091/metrics")).text();
+  const page = await fetch("http://127.0.0.1:18091/metrics");
+  assert.equal(page.headers.get("content-type"), "text/plain; version=0.0.4");
+  const metrics = await page.text();
   assert.match(metrics, /shop_checkouts_total\{result="ok"\} 2\n/);
   assert.match(metrics, /shop_checkouts_total\{result="hurt"\} 1\n/);
   assert.match(metrics, /shop_orders_total 2\n/);

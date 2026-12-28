@@ -41,6 +41,8 @@ const server = http.createServer(async (request, response) => {
   response.setHeader("x-version", version);
   if (url.pathname === "/ready") return void response.end("ready");
   if (url.pathname === "/metrics") {
+    // Prometheus 3 ignores a page that does not say what it is.
+    response.setHeader("content-type", "text/plain; version=0.0.4");
     return void response.end(
       [
         "# TYPE shop_checkouts_total counter",
