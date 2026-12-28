@@ -22,7 +22,7 @@ export function report(runs: readonly Run[]): string {
   return [
     `# Report of ${runs.length} runs\n\n## Claims\n\n| # | Claim | Holds | Every seed |\n|---|---|---|---|`,
     ...checkClaims(runs).map(({ text, holds, seeds }, i) => `| ${i + 1} | ${text} | ${holds === undefined ? "not run" : holds ? "yes" : "**no**"} | ${seeds.join("; ")} |`),
-    `\n## Hurt checkouts in the first 3 minutes\n\nMean, with the lowest and highest seed.\n\n${head}`,
+    `\n## Hurt checkouts in the first 3 minutes\n\nMean, with the lowest and highest seed. On the bad day the bank fails 20% of requests for everyone.\n\n${head}`,
     ...RELEASES.map((release) => `| ${release} | ${WAYS.map((way) => cell(way, release)).join(" | ")} |`),
     `\n## Seconds until everyone has a good release\n\n${head}`,
     `| good | ${good.map((times) => (times.length > 0 ? spread(times) : "not run")).join(" | ")} |`,

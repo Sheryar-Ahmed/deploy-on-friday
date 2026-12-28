@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 652" width="1000" height="652" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-label="Customers hurt by six bad releases with five ways to release">
+<rect width="1000" height="652" rx="12" fill="#ffffff"/>
+<text x="20" y="42" font-size="23" fill="#191919" font-weight="700" text-anchor="start">Customers hurt in the first 3 minutes, out of about 18,000</text>
+<text x="320" y="88" font-size="15" fill="#191919" font-weight="700" text-anchor="middle">Rolling,</text>
+<text x="320" y="109" font-size="15" fill="#191919" font-weight="700" text-anchor="middle">no health check</text>
+<text x="466" y="88" font-size="15" fill="#191919" font-weight="700" text-anchor="middle">Rolling, with</text>
+<text x="466" y="109" font-size="15" fill="#191919" font-weight="700" text-anchor="middle">a health check</text>
+<text x="612" y="88" font-size="15" fill="#191919" font-weight="700" text-anchor="middle">Test first, then</text>
+<text x="612" y="109" font-size="15" fill="#191919" font-weight="700" text-anchor="middle">move everyone</text>
+<text x="758" y="88" font-size="15" fill="#191919" font-weight="700" text-anchor="middle">10% first,</text>
+<text x="758" y="109" font-size="15" fill="#191919" font-weight="700" text-anchor="middle">with fixed limits</text>
+<text x="904" y="88" font-size="15" fill="#191919" font-weight="700" text-anchor="middle">10% first,</text>
+<text x="904" y="109" font-size="15" fill="#191919" font-weight="700" text-anchor="middle">compare with old</text>
+<text x="20" y="163" font-size="17" fill="#191919" font-weight="400" text-anchor="start">Never starts</text>
+<rect x="250" y="134" width="140" height="46" rx="8" fill="#f6c6c6"/>
+<text x="320" y="163" font-size="17" fill="#971c20" font-weight="700" text-anchor="middle">17,830</text>
+<rect x="396" y="134" width="140" height="46" rx="8" fill="#e3f1e4"/>
+<text x="466" y="163" font-size="17" fill="#006c10" font-weight="700" text-anchor="middle">0</text>
+<rect x="542" y="134" width="140" height="46" rx="8" fill="#e3f1e4"/>
+<text x="612" y="163" font-size="17" fill="#006c10" font-weight="700" text-anchor="middle">0</text>
+<rect x="688" y="134" width="140" height="46" rx="8" fill="#e3f1e4"/>
+<text x="758" y="163" font-size="17" fill="#006c10" font-weight="700" text-anchor="middle">0</text>
+<rect x="834" y="134" width="140" height="46" rx="8" fill="#e3f1e4"/>
+<text x="904" y="163" font-size="17" fill="#006c10" font-weight="700" text-anchor="middle">0</text>
+<text x="20" y="215" font-size="17" fill="#191919" font-weight="400" text-anchor="start">Every checkout fails</text>
+<rect x="250" y="186" width="140" height="46" rx="8" fill="#f6c6c6"/>
+<text x="320" y="215" font-size="17" fill="#971c20" font-weight="700" text-anchor="middle">17,832</text>
+<rect x="396" y="186" width="140" height="46" rx="8" fill="#f6c6c6"/>
+<text x="466" y="215" font-size="17" fill="#971c20" font-weight="700" text-anchor="middle">17,743</text>
+<rect x="542" y="186" width="140" height="46" rx="8" fill="#e3f1e4"/>
+<text x="612" y="215" font-size="17" fill="#006c10" font-weight="700" text-anchor="middle">0</text>
+<rect x="688" y="186" width="140" height="46" rx="8" fill="#fdeccf"/>
+<text x="758" y="215" font-size="17" fill="#8a5200" font-weight="700" text-anchor="middle">96</text>
+<rect x="834" y="186" width="140" height="46" rx="8" fill="#fdeccf"/>
+<text x="904" y="215" font-size="17" fill="#8a5200" font-weight="700" text-anchor="middle">90</text>
+<text x="20" y="267" font-size="17" fill="#191919" font-weight="400" text-anchor="start">Every checkout is slow</text>
+<rect x="250" y="238" width="140" height="46" rx="8" fill="#f6c6c6"/>
+<text x="320" y="267" font-size="17" fill="#971c20" font-weight="700" text-anchor="middle">17,824</text>
+<rect x="396" y="238" width="140" height="46" rx="8" fill="#f6c6c6"/>
+<text x="466" y="267" font-size="17" fill="#971c20" font-weight="700" text-anchor="middle">17,745</text>
+<rect x="542" y="238" width="140" height="46" rx="8" fill="#e3f1e4"/>
+<text x="612" y="267" font-size="17" fill="#006c10" font-weight="700" text-anchor="middle">0</text>
+<rect x="688" y="238" width="140" height="46" rx="8" fill="#fdeccf"/>
+<text x="758" y="267" font-size="17" fill="#8a5200" font-weight="700" text-anchor="middle">93</text>
+<rect x="834" y="238" width="140" height="46" rx="8" fill="#fdeccf"/>
+<text x="904" y="267" font-size="17" fill="#8a5200" font-weight="700" text-anchor="middle">90</text>
+<text x="20" y="319" font-size="17" fill="#191919" font-weight="400" text-anchor="start">5% of checkouts fail</text>
+<rect x="250" y="290" width="140" height="46" rx="8" fill="#fdeccf"/>
+<text x="320" y="319" font-size="17" fill="#8a5200" font-weight="700" text-anchor="middle">889</text>
+<rect x="396" y="290" width="140" height="46" rx="8" fill="#fdeccf"/>
+<text x="466" y="319" font-size="17" fill="#8a5200" font-weight="700" text-anchor="middle">885</text>
+<rect x="542" y="290" width="140" height="46" rx="8" fill="#fdeccf"/>
+<text x="612" y="319" font-size="17" fill="#8a5200" font-weight="700" text-anchor="middle">506</text>
+<rect x="688" y="290" width="140" height="46" rx="8" fill="#e3f1e4"/>
+<text x="758" y="319" font-size="17" fill="#006c10" font-weight="700" text-anchor="middle">5</text>
+<rect x="834" y="290" width="140" height="46" rx="8" fill="#fdeccf"/>
+<text x="904" y="319" font-size="17" fill="#8a5200" font-weight="700" text-anchor="middle">24</text>
+<text x="20" y="371" font-size="17" fill="#191919" font-weight="400" text-anchor="start">Breaks after 45 seconds</text>
+<rect x="250" y="342" width="140" height="46" rx="8" fill="#f6c6c6"/>
+<text x="320" y="371" font-size="17" fill="#971c20" font-weight="700" text-anchor="middle">13,311</text>
+<rect x="396" y="342" width="140" height="46" rx="8" fill="#f6c6c6"/>
+<text x="466" y="371" font-size="17" fill="#971c20" font-weight="700" text-anchor="middle">13,279</text>
+<rect x="542" y="342" width="140" height="46" rx="8" fill="#f6c6c6"/>
+<text x="612" y="371" font-size="17" fill="#971c20" font-weight="700" text-anchor="middle">13,278</text>
+<rect x="688" y="342" width="140" height="46" rx="8" fill="#fdeccf"/>
+<text x="758" y="371" font-size="17" fill="#8a5200" font-weight="700" text-anchor="middle">64</text>
+<rect x="834" y="342" width="140" height="46" rx="8" fill="#fdeccf"/>
+<text x="904" y="371" font-size="17" fill="#8a5200" font-weight="700" text-anchor="middle">90</text>
+<text x="20" y="423" font-size="17" fill="#191919" font-weight="400" text-anchor="start">Wrong price, no errors</text>
+<rect x="250" y="394" width="140" height="46" rx="8" fill="#f6c6c6"/>
+<text x="320" y="423" font-size="17" fill="#971c20" font-weight="700" text-anchor="middle">14,238</text>
+<rect x="396" y="394" width="140" height="46" rx="8" fill="#f6c6c6"/>
+<text x="466" y="423" font-size="17" fill="#971c20" font-weight="700" text-anchor="middle">14,179</text>
+<rect x="542" y="394" width="140" height="46" rx="8" fill="#e3f1e4"/>
+<text x="612" y="423" font-size="17" fill="#006c10" font-weight="700" text-anchor="middle">0</text>
+<rect x="688" y="394" width="140" height="46" rx="8" fill="#f6c6c6"/>
+<text x="758" y="423" font-size="17" fill="#971c20" font-weight="700" text-anchor="middle">9,302</text>
+<rect x="834" y="394" width="140" height="46" rx="8" fill="#fdeccf"/>
+<text x="904" y="423" font-size="17" fill="#8a5200" font-weight="700" text-anchor="middle">76</text>
+<text x="20" y="480" font-size="18" fill="#191919" font-weight="700" text-anchor="start">And does a good release get through?</text>
+<text x="20" y="523" font-size="17" fill="#191919" font-weight="400" text-anchor="start">On a normal day</text>
+<rect x="250" y="494" width="140" height="46" rx="8" fill="#e3f1e4"/>
+<text x="320" y="523" font-size="17" fill="#006c10" font-weight="700" text-anchor="middle">yes</text>
+<rect x="396" y="494" width="140" height="46" rx="8" fill="#e3f1e4"/>
+<text x="466" y="523" font-size="17" fill="#006c10" font-weight="700" text-anchor="middle">yes</text>
+<rect x="542" y="494" width="140" height="46" rx="8" fill="#e3f1e4"/>
+<text x="612" y="523" font-size="17" fill="#006c10" font-weight="700" text-anchor="middle">yes</text>
+<rect x="688" y="494" width="140" height="46" rx="8" fill="#e3f1e4"/>
+<text x="758" y="523" font-size="17" fill="#006c10" font-weight="700" text-anchor="middle">yes</text>
+<rect x="834" y="494" width="140" height="46" rx="8" fill="#e3f1e4"/>
+<text x="904" y="523" font-size="17" fill="#006c10" font-weight="700" text-anchor="middle">yes</text>
+<text x="20" y="575" font-size="17" fill="#191919" font-weight="400" text-anchor="start">While the bank is failing</text>
+<rect x="250" y="546" width="140" height="46" rx="8" fill="#e3f1e4"/>
+<text x="320" y="575" font-size="17" fill="#006c10" font-weight="700" text-anchor="middle">yes</text>
+<rect x="396" y="546" width="140" height="46" rx="8" fill="#e3f1e4"/>
+<text x="466" y="575" font-size="17" fill="#006c10" font-weight="700" text-anchor="middle">yes</text>
+<rect x="542" y="546" width="140" height="46" rx="8" fill="#fdeccf"/>
+<text x="612" y="575" font-size="17" fill="#8a5200" font-weight="700" text-anchor="middle">stopped</text>
+<rect x="688" y="546" width="140" height="46" rx="8" fill="#fdeccf"/>
+<text x="758" y="575" font-size="17" fill="#8a5200" font-weight="700" text-anchor="middle">stopped</text>
+<rect x="834" y="546" width="140" height="46" rx="8" fill="#e3f1e4"/>
+<text x="904" y="575" font-size="17" fill="#006c10" font-weight="700" text-anchor="middle">yes</text>
+<text x="20" y="634" font-size="14" fill="#666666" font-weight="400" text-anchor="start">Average of 5 runs. Same customers for everyone, and nobody steps in.</text>
+</svg>
