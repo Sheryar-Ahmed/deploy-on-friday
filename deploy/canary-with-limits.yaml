@@ -1,0 +1,51 @@
+# 10%, 30%, 60%, then everyone. Stops if over 1% of the new version's checkouts are hurt.
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata: { name: shop }
+spec:
+  replicas: 10
+  selector: { matchLabels: { app: shop } }
+  strategy:
+    canary:
+      steps:
+        - setWeight: 10
+        - analysis: &check
+            templates: [{ templateName: limits }]
+            args:
+              - { name: new, valueFrom: { podTemplateHashValue: Latest } }
+              - { name: old, valueFrom: { podTemplateHashValue: Stable } }
+        - setWeight: 30
+        - analysis: *check
+        - setWeight: 60
+        - analysis: *check
+  template:
+    metadata: { labels: { app: shop } }
+    spec:
+      terminationGracePeriodSeconds: 10
+      containers:
+        - name: shop
+          image: deploy-on-friday:dev
+          env:
+            - { name: RELEASE, value: $RELEASE }
+            - { name: VERSION, value: $VERSION }
+          ports: [{ containerPort: 8080 }]
+          readinessProbe: { httpGet: { path: /ready, port: 8080 }, periodSeconds: 1 }
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata: { name: limits }
+spec:
+  args: [{ name: new }, { name: old }]
+  metrics:
+    - name: hurt-checkouts
+      initialDelay: 10s
+      interval: 5s
+      count: 5
+      successCondition: result[0] <= 0.01
+      provider:
+        prometheus:
+          address: http://prometheus:9090
+          query: |
+            sum(rate(shop_checkouts_total{hash="{{args.new}}", result="hurt"}[20s]))
+            /
+            sum(rate(shop_checkouts_total{hash="{{args.new}}"}[20s]))

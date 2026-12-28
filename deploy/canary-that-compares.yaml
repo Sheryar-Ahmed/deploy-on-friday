@@ -1,0 +1,76 @@
+# The same steps, but the new version is judged against the old one at the same moment.
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata: { name: shop }
+spec:
+  replicas: 10
+  selector: { matchLabels: { app: shop } }
+  strategy:
+    canary:
+      steps:
+        - setWeight: 10
+        - analysis: &check
+            templates: [{ templateName: compare }]
+            args:
+              - { name: new, valueFrom: { podTemplateHashValue: Latest } }
+              - { name: old, valueFrom: { podTemplateHashValue: Stable } }
+        - setWeight: 30
+        - analysis: *check
+        - setWeight: 60
+        - analysis: *check
+  template:
+    metadata: { labels: { app: shop } }
+    spec:
+      terminationGracePeriodSeconds: 10
+      containers:
+        - name: shop
+          image: deploy-on-friday:dev
+          env:
+            - { name: RELEASE, value: $RELEASE }
+            - { name: VERSION, value: $VERSION }
+          ports: [{ containerPort: 8080 }]
+          readinessProbe: { httpGet: { path: /ready, port: 8080 }, periodSeconds: 1 }
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata: { name: compare }
+spec:
+  args: [{ name: new }, { name: old }]
+  metrics:
+    # Is the new version really worse, or are its few customers just unlucky?
+    # The difference in hurt checkouts, minus 1% we accept, divided by the
+    # difference that chance alone would explain. Above 3 is not chance.
+    - name: more-hurt-than-the-old-version
+      initialDelay: 10s
+      interval: 5s
+      count: 5
+      successCondition: result[0] < 3
+      provider:
+        prometheus:
+          address: http://prometheus:9090
+          query: |
+            (
+              scalar(sum(increase(shop_checkouts_total{hash="{{args.new}}", result="hurt"}[20s])) / sum(increase(shop_checkouts_total{hash="{{args.new}}"}[20s])))
+              - scalar(sum(increase(shop_checkouts_total{hash="{{args.old}}", result="hurt"}[20s])) / sum(increase(shop_checkouts_total{hash="{{args.old}}"}[20s])))
+              - 0.01
+            )
+            / sqrt(
+              sum(increase(shop_checkouts_total{hash="{{args.new}}", result="hurt"}[20s])) * sum(increase(shop_checkouts_total{hash="{{args.new}}", result="ok"}[20s]))
+              / sum(increase(shop_checkouts_total{hash="{{args.new}}"}[20s])) ^ 3
+              + sum(increase(shop_checkouts_total{hash="{{args.old}}", result="hurt"}[20s])) * sum(increase(shop_checkouts_total{hash="{{args.old}}", result="ok"}[20s]))
+              / sum(increase(shop_checkouts_total{hash="{{args.old}}"}[20s])) ^ 3
+              + 0.000001
+            )
+    # Errors cannot show a wrong price, but the average order can.
+    - name: average-order-compared-to-the-old-version
+      initialDelay: 10s
+      interval: 5s
+      count: 5
+      successCondition: result[0] > 0.8 && result[0] < 1.25
+      provider:
+        prometheus:
+          address: http://prometheus:9090
+          query: |
+            (sum(rate(shop_sold_cents_total{hash="{{args.new}}"}[20s])) / sum(rate(shop_orders_total{hash="{{args.new}}"}[20s])))
+            /
+            (sum(rate(shop_sold_cents_total{hash="{{args.old}}"}[20s])) / sum(rate(shop_orders_total{hash="{{args.old}}"}[20s])))

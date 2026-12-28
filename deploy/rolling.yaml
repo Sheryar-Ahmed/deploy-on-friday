@@ -1,0 +1,18 @@
+# Kubernetes replaces the copies a few at a time. Nothing checks whether they work.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: shop }
+spec:
+  replicas: 10
+  selector: { matchLabels: { app: shop } }
+  template:
+    metadata: { labels: { app: shop } }
+    spec:
+      terminationGracePeriodSeconds: 10
+      containers:
+        - name: shop
+          image: deploy-on-friday:dev
+          env:
+            - { name: RELEASE, value: $RELEASE }
+            - { name: VERSION, value: $VERSION }
+          ports: [{ containerPort: 8080 }]

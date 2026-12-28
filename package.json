@@ -1,0 +1,18 @@
+{
+  "name": "deploy-on-friday",
+  "version": "0.1.0",
+  "private": true,
+  "description": "How many customers does a bad release hurt, and what stops it?",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc",
+    "experiment": "node experiment/run.ts",
+    "report": "node experiment/report.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}
